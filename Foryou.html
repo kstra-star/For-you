@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Agis 💖</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#11122a,#1f1f4d);
+color:white;
+}
+
+/* ================= SLIDE CONTAINER ================= */
+.container{
+display:flex;
+width:200%;
+height:100vh;
+transition:transform 1.2s cubic-bezier(.77,0,.18,1);
+}
+
+.slide{
+width:100vw;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+position:relative;
+overflow:hidden;
+}
+
+/* ================= SLIDE 1 ================= */
+
+.envelope{
+position:relative;
+width:300px;
+height:190px;
+background:#ff5c8a;
+border-radius:8px;
+box-shadow:0 0 40px rgba(255,92,138,0.7);
+cursor:pointer;
+transition:0.5s;
+}
+
+.envelope::before{
+content:"";
+position:absolute;
+top:-95px;
+left:0;
+width:0;
+height:0;
+border-left:150px solid transparent;
+border-right:150px solid transparent;
+border-bottom:95px solid #ff5c8a;
+transition:0.6s;
+transform-origin:bottom;
+}
+
+.letter{
+position:absolute;
+top:20px;
+left:20px;
+width:260px;
+height:150px;
+background:white;
+border-radius:8px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:15px;
+transform:translateY(120px);
+opacity:0;
+transition:0.8s;
+color:#ff4d6d;
+font-weight:bold;
+}
+
+.envelope.open::before{
+transform:rotateX(180deg);
+}
+
+.envelope.open .letter{
+transform:translateY(-50px);
+opacity:1;
+}
+
+.btn{
+margin-top:30px;
+padding:12px 30px;
+background:#ff4d6d;
+border:none;
+border-radius:30px;
+color:white;
+font-size:16px;
+cursor:pointer;
+box-shadow:0 0 20px #ff4d6d;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 35px #ff4d6d;
+}
+
+/* ================= SLIDE 2 ================= */
+
+.title{
+position:absolute;
+top:40px;
+font-size:28px;
+font-weight:bold;
+letter-spacing:2px;
+text-shadow:0 0 20px pink;
+}
+
+/* Wrapper supaya kotak turun */
+.gift-wrapper{
+position:relative;
+display:flex;
+justify-content:center;
+align-items:flex-end;
+margin-top:130px; /* supaya bunga tidak terpotong */
+}
+
+/* Kotak */
+.gift-box{
+position:relative;
+width:220px;
+height:200px;
+background:#ff4d6d;
+border-radius:12px;
+box-shadow:0 0 40px rgba(255,77,109,0.7);
+cursor:pointer;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:visible;
+transition:0.5s;
+}
+
+/* Tutup */
+.gift-lid{
+position:absolute;
+top:-60px;
+width:240px;
+height:70px;
+background:#ff85a1;
+border-radius:12px;
+transition:0.8s;
+transform-origin:bottom;
+}
+
+/* Pita */
+.ribbon-vertical{
+position:absolute;
+width:30px;
+height:200px;
+background:white;
+left:95px;
+}
+
+.ribbon-horizontal{
+position:absolute;
+width:220px;
+height:30px;
+background:white;
+top:85px;
+}
+
+/* Bunga di dalam kotak */
+.gift-box img{
+position:absolute;
+bottom:0;
+width:320px;
+transform:translateY(60px) scale(0.6);
+opacity:0;
+transition:1.3s cubic-bezier(.77,0,.18,1);
+filter:drop-shadow(0 0 0px rgba(255,200,120,0));
+}
+
+/* Saat dibuka */
+.gift-box.open .gift-lid{
+transform:translateY(-130px) rotate(-15deg);
+}
+
+.gift-box.open img{
+transform:translateY(-190px) scale(1);
+opacity:1;
+filter:drop-shadow(0 0 50px rgba(255,200,120,1));
+}
+
+/* ================= PARTIKEL CAHAYA ================= */
+
+.particle{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+animation:floatUp linear infinite;
+opacity:0.8;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(100vh) scale(0.5);
+opacity:0;
+}
+30%{opacity:1;}
+100%{
+transform:translateY(-10vh) scale(1.2);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+
+<!-- SLIDE 1 -->
+<div class="slide">
+<div class="envelope" id="envelope">
+<div class="letter">
+Hallo cantik ini buat kamu 💌
+</div>
+</div>
+
+<button class="btn" onclick="nextSlide()">Lanjut 💖</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+
+<div class="title">For agis 💕</div>
+
+<div class="gift-wrapper">
+<div class="gift-box" id="gift">
+<div class="gift-lid"></div>
+<div class="ribbon-vertical"></div>
+<div class="ribbon-horizontal"></div>
+<img src="bunga.png">
+</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+const gift = document.getElementById("gift");
+const container = document.getElementById("container");
+
+envelope.addEventListener("click",()=>{
+envelope.classList.toggle("open");
+});
+
+gift.addEventListener("click",()=>{
+gift.classList.toggle("open");
+});
+
+function nextSlide(){
+container.style.transform="translateX(-100vw)";
+}
+
+/* Generate Partikel Cahaya */
+for(let i=0;i<60;i++){
+let p = document.createElement("div");
+p.classList.add("particle");
+p.style.left = Math.random()*100+"vw";
+p.style.animationDuration = (4+Math.random()*6)+"s";
+p.style.animationDelay = Math.random()*5+"s";
+document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html> 
